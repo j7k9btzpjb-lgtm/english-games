@@ -32,6 +32,14 @@
             --advanced: #FF6584;
         }
 
+        [data-theme="light"] {
+            --bg: #F5F7FF;
+            --bg2: #FFFFFF;
+            --bg3: #EEF0FB;
+            --text: #1A1932;
+            --text-muted: #6B6E8A;
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
             background: var(--bg);
@@ -931,6 +939,198 @@
             0%, 100% { transform: scaleY(1); }
             50% { transform: scaleY(2); }
         }
+
+        /* Theme toggle */
+        .theme-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.1);
+            background: var(--bg2);
+            color: var(--text);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle:hover { border-color: var(--primary); transform: scale(1.1); }
+
+        /* Scoreboard */
+        .scoreboard-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--warning), #FF9A00);
+            border: none;
+            border-radius: 12px;
+            color: var(--bg);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .scoreboard-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,217,61,0.3); }
+
+        .scoreboard-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .scoreboard-modal {
+            background: var(--bg2);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .scoreboard-modal h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--warning), #FF9A00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .scoreboard-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            background: var(--bg3);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .scoreboard-entry:hover { transform: translateX(5px); }
+
+        .scoreboard-entry .rank {
+            font-size: 1.3rem;
+            font-weight: 800;
+            width: 36px;
+            text-align: center;
+        }
+        .scoreboard-entry:nth-child(1) .rank { color: #FFD700; }
+        .scoreboard-entry:nth-child(2) .rank { color: #C0C0C0; }
+        .scoreboard-entry:nth-child(3) .rank { color: #CD7F32; }
+
+        .scoreboard-entry .game-name {
+            flex: 1;
+            margin-left: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .scoreboard-entry .entry-score {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .scoreboard-entry .entry-date {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-left: 12px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px; right: 16px;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg3);
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .close-modal:hover { background: var(--error); }
+
+        .clear-scores-btn {
+            display: block;
+            margin: 16px auto 0;
+            padding: 10px 24px;
+            background: var(--bg3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .clear-scores-btn:hover { border-color: var(--error); color: var(--error); }
+
+        .no-scores {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px;
+            font-size: 1rem;
+        }
+
+        /* Particle burst on correct answer */
+        @keyframes particleBurst {
+            0% { transform: scale(0) translate(0,0); opacity: 1; }
+            100% { transform: scale(1) translate(var(--tx), var(--ty)); opacity: 0; }
+        }
+
+        .particle {
+            position: fixed;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            animation: particleBurst 0.8s ease-out forwards;
+        }
+
+        /* Smooth page transitions */
+        .fade-enter { animation: fadeIn 0.4s ease; }
+
+        /* Game card hover glow */
+        .game-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.4s;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(108,99,255,0.15), transparent 60%);
+        }
+        .game-card:hover::after { opacity: 1; }
+
+        /* Best score badge on game cards */
+        .best-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: rgba(255,217,61,0.2);
+            color: var(--warning);
+        }
+
+        [data-theme="light"] .bg-animation .circle { opacity: 0.08; }
+        [data-theme="light"] .game-card { border-color: rgba(0,0,0,0.08); }
+        [data-theme="light"] .option-btn { border-color: rgba(0,0,0,0.1); }
+        [data-theme="light"] header { background: rgba(245,247,255,0.9); border-color: rgba(108,99,255,0.1); }
     </style>
 </head>
 <body>
@@ -960,6 +1160,8 @@
                 <span>Nivel: </span>
                 <span class="stat-value" id="playerLevel">1</span>
             </div>
+            <button class="scoreboard-btn" onclick="showScoreboard()">&#127942; Ranking</button>
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Cambiar tema">&#127769;</button>
         </div>
     </header>
 
@@ -1130,6 +1332,38 @@
             description: 'Identifica palabras que parecen iguales en espanol pero significan otra cosa.',
             icon: '&#128520;',
             level: 'advanced',
+            category: 'Vocabulario'
+        },
+        {
+            id: 'body-parts',
+            title: 'Partes del Cuerpo',
+            description: 'Aprende las partes del cuerpo humano en ingles.',
+            icon: '&#129484;',
+            level: 'beginner',
+            category: 'Vocabulario'
+        },
+        {
+            id: 'irregular-verbs',
+            title: 'Verbos Irregulares',
+            description: 'Practica las 3 formas de los verbos irregulares mas usados.',
+            icon: '&#128218;',
+            level: 'intermediate',
+            category: 'Gramatica'
+        },
+        {
+            id: 'reported-speech',
+            title: 'Reported Speech',
+            description: 'Transforma oraciones de discurso directo a indirecto.',
+            icon: '&#128172;',
+            level: 'advanced',
+            category: 'Gramatica'
+        },
+        {
+            id: 'word-categories',
+            title: 'Categorias de Palabras',
+            description: 'Clasifica palabras en su categoria correcta: comida, animales, ropa...',
+            icon: '&#128230;',
+            level: 'beginner',
             category: 'Vocabulario'
         }
     ];
@@ -1331,10 +1565,14 @@
         { base: 'honest', target: 'dishonest', type: 'Prefijo (dis-)', hint: 'Lo opuesto de honesto' }
     ];
 
+    // ====== LOCALSTORAGE ======
+    function saveData(key, val) { try { localStorage.setItem('ep_' + key, JSON.stringify(val)); } catch(e){} }
+    function loadData(key, def) { try { const v = localStorage.getItem('ep_' + key); return v ? JSON.parse(v) : def; } catch(e){ return def; } }
+
     // ====== GAME STATE ======
     let state = {
-        totalScore: 0,
-        totalStreak: 0,
+        totalScore: loadData('totalScore', 0),
+        totalStreak: loadData('totalStreak', 0),
         playerLevel: 1,
         currentGame: null,
         gameScore: 0,
@@ -1343,6 +1581,89 @@
         lives: 3,
         streak: 0
     };
+
+    // ====== THEME ======
+    function toggleTheme() {
+        const html = document.documentElement;
+        const isLight = html.getAttribute('data-theme') === 'light';
+        html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+        document.getElementById('themeBtn').innerHTML = isLight ? '&#127769;' : '&#9728;&#65039;';
+        saveData('theme', isLight ? 'dark' : 'light');
+    }
+    (function initTheme() {
+        const t = loadData('theme', 'dark');
+        document.documentElement.setAttribute('data-theme', t);
+        setTimeout(() => {
+            const btn = document.getElementById('themeBtn');
+            if (btn) btn.innerHTML = t === 'light' ? '&#9728;&#65039;' : '&#127769;';
+        }, 0);
+    })();
+
+    // ====== SCOREBOARD ======
+    function getScores() { return loadData('scores', []); }
+    function saveScore(gameName, score, pct) {
+        const scores = getScores();
+        scores.push({ game: gameName, score, pct, date: new Date().toLocaleDateString() });
+        scores.sort((a, b) => b.score - a.score);
+        if (scores.length > 50) scores.length = 50;
+        saveData('scores', scores);
+    }
+    function getBestScore(gameId) {
+        const scores = getScores();
+        const gameScores = scores.filter(s => s.game === gameId);
+        return gameScores.length > 0 ? Math.max(...gameScores.map(s => s.score)) : 0;
+    }
+
+    function showScoreboard() {
+        const scores = getScores();
+        const overlay = document.createElement('div');
+        overlay.className = 'scoreboard-overlay';
+        overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+        overlay.innerHTML = `
+            <div class="scoreboard-modal">
+                <button class="close-modal" onclick="this.closest('.scoreboard-overlay').remove()">&#10005;</button>
+                <h2>&#127942; Ranking</h2>
+                ${scores.length === 0 ? '<div class="no-scores">Aun no hay puntuaciones.<br>Juega para aparecer aqui!</div>' :
+                scores.slice(0, 15).map((s, i) => `
+                    <div class="scoreboard-entry">
+                        <span class="rank">${i < 3 ? ['&#129351;','&#129352;','&#129353;'][i] : '#' + (i+1)}</span>
+                        <span class="game-name">${s.game} <small style="color:var(--text-muted)">${s.pct}%</small></span>
+                        <span class="entry-score">${s.score}</span>
+                        <span class="entry-date">${s.date}</span>
+                    </div>
+                `).join('')}
+                ${scores.length > 0 ? '<button class="clear-scores-btn" onclick="if(confirm(\'Borrar todas las puntuaciones?\')){saveData(\'scores\',[]);this.closest(\'.scoreboard-overlay\').remove();showScoreboard();}">Borrar puntuaciones</button>' : ''}
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    // ====== CARD GLOW EFFECT ======
+    document.addEventListener('mousemove', (e) => {
+        document.querySelectorAll('.game-card').forEach(card => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', ((e.clientX - rect.left) / rect.width * 100) + '%');
+            card.style.setProperty('--mouse-y', ((e.clientY - rect.top) / rect.height * 100) + '%');
+        });
+    });
+
+    // ====== PARTICLE BURST ======
+    function particleBurst(x, y) {
+        const colors = ['#6C63FF', '#43E97B', '#FFD93D', '#38F9D7'];
+        for (let i = 0; i < 12; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            const angle = (Math.PI * 2 / 12) * i;
+            const dist = 40 + Math.random() * 60;
+            p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+            p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 900);
+        }
+    }
 
     // ====== UTILITY FUNCTIONS ======
     function shuffle(arr) {
@@ -1362,6 +1683,8 @@
         document.getElementById('totalScore').textContent = state.totalScore;
         document.getElementById('totalStreak').textContent = state.totalStreak;
         document.getElementById('playerLevel').textContent = Math.floor(state.totalScore / 100) + 1;
+        saveData('totalScore', state.totalScore);
+        saveData('totalStreak', state.totalStreak);
     }
 
     function showConfetti() {
@@ -1419,8 +1742,11 @@
     function renderGameCards(filter = 'all') {
         const grid = document.getElementById('gamesGrid');
         const filtered = filter === 'all' ? GAMES : GAMES.filter(g => g.level === filter);
-        grid.innerHTML = filtered.map(g => `
+        grid.innerHTML = filtered.map(g => {
+            const best = getBestScore(g.title);
+            return `
             <div class="game-card ${g.level}" onclick="showGame('${g.id}')">
+                ${best > 0 ? `<span class="best-badge">&#127942; ${best} pts</span>` : ''}
                 <span class="icon">${g.icon}</span>
                 <h3>${g.title}</h3>
                 <p>${g.description}</p>
@@ -1430,7 +1756,7 @@
                 }</span>
                 <span class="category-tag">${g.category}</span>
             </div>
-        `).join('');
+        `}).join('');
     }
 
     // ====== GAME LAUNCHER ======
@@ -1454,6 +1780,10 @@
             case 'conditionals': startConditionals(); break;
             case 'word-scramble': startWordScramble(); break;
             case 'false-friends': startFalseFriends(); break;
+            case 'body-parts': startBodyParts(); break;
+            case 'irregular-verbs': startIrregularVerbs(); break;
+            case 'reported-speech': startReportedSpeech(); break;
+            case 'word-categories': startWordCategories(); break;
         }
     }
 
@@ -1480,6 +1810,7 @@
         state.totalScore += state.gameScore;
         if (state.streak > state.totalStreak) state.totalStreak = state.streak;
         updateStats();
+        saveScore(title, state.gameScore, pct);
         if (pct >= 70) showConfetti();
 
         document.getElementById('gameScreen').innerHTML = `
@@ -2519,6 +2850,270 @@
                 btn.classList.add('wrong');
                 state.streak = 0;
                 document.getElementById('feedback').innerHTML = `<div class="feedback wrong">Significa: ${correct}</div>`;
+            }
+            setTimeout(() => { state.currentQuestion++; showQuestion(); }, 1500);
+        };
+        showQuestion();
+    }
+
+    // ====== GAME 19: BODY PARTS ======
+    const BODY_PARTS = [
+        { es: 'Cabeza', en: 'Head' }, { es: 'Brazo', en: 'Arm' }, { es: 'Pierna', en: 'Leg' },
+        { es: 'Mano', en: 'Hand' }, { es: 'Pie', en: 'Foot' }, { es: 'Dedo', en: 'Finger' },
+        { es: 'Ojo', en: 'Eye' }, { es: 'Nariz', en: 'Nose' }, { es: 'Boca', en: 'Mouth' },
+        { es: 'Oreja', en: 'Ear' }, { es: 'Cuello', en: 'Neck' }, { es: 'Hombro', en: 'Shoulder' },
+        { es: 'Rodilla', en: 'Knee' }, { es: 'Espalda', en: 'Back' }, { es: 'Pecho', en: 'Chest' },
+        { es: 'Estomago', en: 'Stomach' }, { es: 'Codo', en: 'Elbow' }, { es: 'Muneca', en: 'Wrist' },
+        { es: 'Tobillo', en: 'Ankle' }, { es: 'Barbilla', en: 'Chin' }
+    ];
+
+    function startBodyParts() {
+        const questions = pick(BODY_PARTS, 10);
+        state.totalQuestions = questions.length;
+        let correctCount = 0;
+
+        function showQuestion() {
+            if (state.currentQuestion >= questions.length) {
+                showResults('Partes del Cuerpo', correctCount, questions.length);
+                return;
+            }
+            const q = questions[state.currentQuestion];
+            const wrongOptions = pick(BODY_PARTS.filter(w => w.en !== q.en), 3).map(w => w.en);
+            const options = shuffle([q.en, ...wrongOptions]);
+
+            document.getElementById('gameScreen').innerHTML = `
+                ${gameHeader('Partes del Cuerpo')}
+                <div class="game-area">
+                    <p class="word-hint">Como se dice en ingles?</p>
+                    <div class="word-display">&#129484; ${q.es}</div>
+                    <div class="options-grid">
+                        ${options.map(o => `<button class="option-btn" onclick="checkBody(this, '${o}', '${q.en}')">${o}</button>`).join('')}
+                    </div>
+                    <div id="feedback"></div>
+                </div>
+            `;
+        }
+
+        window.checkBody = function(btn, selected, correct) {
+            document.querySelectorAll('.option-btn').forEach(b => b.style.pointerEvents = 'none');
+            if (selected === correct) {
+                btn.classList.add('correct');
+                state.gameScore += 10;
+                state.streak++;
+                correctCount++;
+                speak(correct);
+                particleBurst(btn.getBoundingClientRect().x + 50, btn.getBoundingClientRect().y + 20);
+                document.getElementById('feedback').innerHTML = '<div class="feedback correct">Correcto! &#127881;</div>';
+            } else {
+                btn.classList.add('wrong');
+                document.querySelectorAll('.option-btn').forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+                state.streak = 0;
+                document.getElementById('feedback').innerHTML = `<div class="feedback wrong">La respuesta es: ${correct}</div>`;
+            }
+            setTimeout(() => { state.currentQuestion++; showQuestion(); }, 1500);
+        };
+        showQuestion();
+    }
+
+    // ====== GAME 20: IRREGULAR VERBS ======
+    const IRREGULAR_VERBS = [
+        { base: 'go', past: 'went', pp: 'gone', es: 'ir' },
+        { base: 'eat', past: 'ate', pp: 'eaten', es: 'comer' },
+        { base: 'drink', past: 'drank', pp: 'drunk', es: 'beber' },
+        { base: 'write', past: 'wrote', pp: 'written', es: 'escribir' },
+        { base: 'speak', past: 'spoke', pp: 'spoken', es: 'hablar' },
+        { base: 'take', past: 'took', pp: 'taken', es: 'tomar' },
+        { base: 'break', past: 'broke', pp: 'broken', es: 'romper' },
+        { base: 'drive', past: 'drove', pp: 'driven', es: 'conducir' },
+        { base: 'swim', past: 'swam', pp: 'swum', es: 'nadar' },
+        { base: 'sing', past: 'sang', pp: 'sung', es: 'cantar' },
+        { base: 'fly', past: 'flew', pp: 'flown', es: 'volar' },
+        { base: 'buy', past: 'bought', pp: 'bought', es: 'comprar' },
+        { base: 'think', past: 'thought', pp: 'thought', es: 'pensar' },
+        { base: 'teach', past: 'taught', pp: 'taught', es: 'ensenar' },
+        { base: 'catch', past: 'caught', pp: 'caught', es: 'atrapar' },
+        { base: 'forget', past: 'forgot', pp: 'forgotten', es: 'olvidar' },
+        { base: 'choose', past: 'chose', pp: 'chosen', es: 'elegir' },
+        { base: 'begin', past: 'began', pp: 'begun', es: 'comenzar' }
+    ];
+
+    function startIrregularVerbs() {
+        const questions = pick(IRREGULAR_VERBS, 8);
+        state.totalQuestions = questions.length;
+        let correctCount = 0;
+
+        function showQuestion() {
+            if (state.currentQuestion >= questions.length) {
+                showResults('Verbos Irregulares', correctCount, questions.length);
+                return;
+            }
+            const q = questions[state.currentQuestion];
+
+            document.getElementById('gameScreen').innerHTML = `
+                ${gameHeader('Verbos Irregulares')}
+                <div class="game-area">
+                    <div class="conjugation-prompt">
+                        <div class="verb">to ${q.base}</div>
+                        <div class="tense">(${q.es})</div>
+                    </div>
+                    <p class="word-hint">Escribe el Past Simple y Past Participle:</p>
+                    <div class="conjugation-grid">
+                        <span class="pronoun-label">Base Form</span>
+                        <input class="conj-input" value="${q.base}" disabled style="opacity:0.6">
+                        <span class="pronoun-label">Past Simple</span>
+                        <input class="conj-input" id="irrPast" placeholder="..." autofocus
+                            onkeydown="if(event.key==='Enter')document.getElementById('irrPP').focus()">
+                        <span class="pronoun-label">Past Participle</span>
+                        <input class="conj-input" id="irrPP" placeholder="..."
+                            onkeydown="if(event.key==='Enter')checkIrregular()">
+                    </div>
+                    <button class="submit-btn" onclick="checkIrregular()">Verificar</button>
+                    <div id="feedback"></div>
+                </div>
+            `;
+        }
+
+        window.checkIrregular = function() {
+            const q = questions[state.currentQuestion];
+            const pastInput = document.getElementById('irrPast');
+            const ppInput = document.getElementById('irrPP');
+            const pastOk = pastInput.value.trim().toLowerCase() === q.past;
+            const ppOk = ppInput.value.trim().toLowerCase() === q.pp;
+
+            pastInput.classList.add(pastOk ? 'correct' : 'wrong');
+            ppInput.classList.add(ppOk ? 'correct' : 'wrong');
+            if (!pastOk) pastInput.value = q.past;
+            if (!ppOk) ppInput.value = q.pp;
+            pastInput.disabled = ppInput.disabled = true;
+
+            if (pastOk && ppOk) {
+                state.gameScore += 20;
+                state.streak++;
+                correctCount++;
+                document.getElementById('feedback').innerHTML = '<div class="feedback correct">Perfecto! &#127881;</div>';
+            } else {
+                state.streak = 0;
+                document.getElementById('feedback').innerHTML = `<div class="feedback wrong">${q.base} → ${q.past} → ${q.pp}</div>`;
+            }
+            setTimeout(() => { state.currentQuestion++; showQuestion(); }, 2500);
+        };
+        showQuestion();
+    }
+
+    // ====== GAME 21: REPORTED SPEECH ======
+    const REPORTED_DATA = [
+        { direct: '"I am happy," she said.', reported: 'She said she was happy.', options: ['She said she was happy.', 'She said she is happy.', 'She said she has been happy.', 'She said she were happy.'] },
+        { direct: '"I will call you," he said.', reported: 'He said he would call me.', options: ['He said he would call me.', 'He said he will call me.', 'He said he called me.', 'He said he calls me.'] },
+        { direct: '"I can swim," she said.', reported: 'She said she could swim.', options: ['She said she could swim.', 'She said she can swim.', 'She said she swam.', 'She said she would swim.'] },
+        { direct: '"I have finished," he said.', reported: 'He said he had finished.', options: ['He said he had finished.', 'He said he has finished.', 'He said he finished.', 'He said he would finish.'] },
+        { direct: '"We are leaving," they said.', reported: 'They said they were leaving.', options: ['They said they were leaving.', 'They said they are leaving.', 'They said they left.', 'They said they had left.'] },
+        { direct: '"I bought a car," she said.', reported: 'She said she had bought a car.', options: ['She said she had bought a car.', 'She said she bought a car.', 'She said she buys a car.', 'She said she would buy a car.'] },
+        { direct: '"I must go," he said.', reported: 'He said he had to go.', options: ['He said he had to go.', 'He said he must go.', 'He said he would go.', 'He said he went.'] },
+        { direct: '"I don\'t like it," she said.', reported: 'She said she didn\'t like it.', options: ['She said she didn\'t like it.', 'She said she doesn\'t like it.', 'She said she hadn\'t liked it.', 'She said she won\'t like it.'] }
+    ];
+
+    function startReportedSpeech() {
+        const questions = pick(REPORTED_DATA, 7);
+        state.totalQuestions = questions.length;
+        let correctCount = 0;
+
+        function showQuestion() {
+            if (state.currentQuestion >= questions.length) {
+                showResults('Reported Speech', correctCount, questions.length);
+                return;
+            }
+            const q = questions[state.currentQuestion];
+
+            document.getElementById('gameScreen').innerHTML = `
+                ${gameHeader('Reported Speech')}
+                <div class="game-area">
+                    <p class="word-hint">Transforma a discurso indirecto:</p>
+                    <div class="word-display" style="font-size: 1.4rem; color: var(--accent);">${q.direct}</div>
+                    <div class="options-grid" style="grid-template-columns: 1fr;">
+                        ${shuffle(q.options).map(o => `<button class="option-btn" onclick="checkReported(this, \`${o.replace(/`/g,'')}\`, \`${q.reported.replace(/`/g,'')}\`)">${o}</button>`).join('')}
+                    </div>
+                    <div id="feedback"></div>
+                </div>
+            `;
+        }
+
+        window.checkReported = function(btn, selected, correct) {
+            document.querySelectorAll('.option-btn').forEach(b => b.style.pointerEvents = 'none');
+            if (selected === correct) {
+                btn.classList.add('correct');
+                state.gameScore += 20;
+                state.streak++;
+                correctCount++;
+                document.getElementById('feedback').innerHTML = '<div class="feedback correct">Correcto! &#127881;</div>';
+            } else {
+                btn.classList.add('wrong');
+                state.streak = 0;
+                document.getElementById('feedback').innerHTML = `<div class="feedback wrong">Respuesta: ${correct}</div>`;
+            }
+            setTimeout(() => { state.currentQuestion++; showQuestion(); }, 2000);
+        };
+        showQuestion();
+    }
+
+    // ====== GAME 22: WORD CATEGORIES ======
+    const CATEGORY_DATA = [
+        { word: 'Apple', category: 'Food', options: ['Food', 'Animals', 'Clothing', 'Colors'] },
+        { word: 'Tiger', category: 'Animals', options: ['Food', 'Animals', 'Clothing', 'Colors'] },
+        { word: 'Jacket', category: 'Clothing', options: ['Food', 'Animals', 'Clothing', 'Body'] },
+        { word: 'Elbow', category: 'Body', options: ['Food', 'Animals', 'Body', 'Colors'] },
+        { word: 'Carrot', category: 'Food', options: ['Food', 'Animals', 'Clothing', 'Body'] },
+        { word: 'Whale', category: 'Animals', options: ['Food', 'Animals', 'Colors', 'Body'] },
+        { word: 'Scarf', category: 'Clothing', options: ['Food', 'Animals', 'Clothing', 'Body'] },
+        { word: 'Purple', category: 'Colors', options: ['Food', 'Colors', 'Clothing', 'Body'] },
+        { word: 'Cheese', category: 'Food', options: ['Food', 'Animals', 'Clothing', 'Colors'] },
+        { word: 'Penguin', category: 'Animals', options: ['Food', 'Animals', 'Clothing', 'Body'] },
+        { word: 'Boots', category: 'Clothing', options: ['Food', 'Animals', 'Clothing', 'Colors'] },
+        { word: 'Wrist', category: 'Body', options: ['Food', 'Colors', 'Clothing', 'Body'] },
+        { word: 'Salmon', category: 'Food', options: ['Food', 'Animals', 'Body', 'Colors'] },
+        { word: 'Giraffe', category: 'Animals', options: ['Food', 'Animals', 'Clothing', 'Body'] },
+        { word: 'Silver', category: 'Colors', options: ['Food', 'Animals', 'Colors', 'Body'] },
+        { word: 'Gloves', category: 'Clothing', options: ['Food', 'Animals', 'Clothing', 'Body'] }
+    ];
+
+    function startWordCategories() {
+        const questions = pick(CATEGORY_DATA, 10);
+        state.totalQuestions = questions.length;
+        let correctCount = 0;
+
+        function showQuestion() {
+            if (state.currentQuestion >= questions.length) {
+                showResults('Categorias de Palabras', correctCount, questions.length);
+                return;
+            }
+            const q = questions[state.currentQuestion];
+
+            document.getElementById('gameScreen').innerHTML = `
+                ${gameHeader('Categorias de Palabras')}
+                <div class="game-area">
+                    <p class="word-hint">A que categoria pertenece esta palabra?</p>
+                    <div class="word-display">${q.word}</div>
+                    <div class="options-grid">
+                        ${shuffle(q.options).map(o => `<button class="option-btn" onclick="checkCategory(this, '${o}', '${q.category}')">${o === 'Food' ? '&#127828; Food' : o === 'Animals' ? '&#128062; Animals' : o === 'Clothing' ? '&#128085; Clothing' : o === 'Body' ? '&#129484; Body' : '&#127912; Colors'}</button>`).join('')}
+                    </div>
+                    <div id="feedback"></div>
+                </div>
+            `;
+        }
+
+        window.checkCategory = function(btn, selected, correct) {
+            document.querySelectorAll('.option-btn').forEach(b => b.style.pointerEvents = 'none');
+            if (selected === correct) {
+                btn.classList.add('correct');
+                state.gameScore += 10;
+                state.streak++;
+                correctCount++;
+                speak(questions[state.currentQuestion].word);
+                particleBurst(btn.getBoundingClientRect().x + 50, btn.getBoundingClientRect().y + 20);
+                document.getElementById('feedback').innerHTML = '<div class="feedback correct">Correcto! &#127881;</div>';
+            } else {
+                btn.classList.add('wrong');
+                state.streak = 0;
+                document.getElementById('feedback').innerHTML = `<div class="feedback wrong">Pertenece a: ${correct}</div>`;
             }
             setTimeout(() => { state.currentQuestion++; showQuestion(); }, 1500);
         };
